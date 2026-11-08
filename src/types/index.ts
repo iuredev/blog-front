@@ -11,6 +11,7 @@ export interface Post {
     slug: string;
     locale?: string;
     localizations?: { locale: string; slug: string | null }[];
+    cover?: StrapiMedia;
     publishedAt: string;
     categories: Category[];
 }
