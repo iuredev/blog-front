@@ -38,3 +38,18 @@ export const getPostBySlug = async (slug: string, locale?: string) => {
     return null;
   }
 };
+
+export const getPostByDocumentId = async (documentId: string, locale?: string) => {
+  try {
+    const response = await axios.get(`${NEXT_API_URL}/articles/${documentId}`, {
+      headers: { Authorization: `Bearer ${NEXT_API_KEY}` },
+      params: {
+        populate: "*",
+        ...(locale && { locale }),
+      },
+    });
+    return (response.data.data as Post) ?? null;
+  } catch {
+    return null;
+  }
+};
