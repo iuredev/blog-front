@@ -52,7 +52,7 @@ export default function ClientPost({ slug, initialData }: ClientPostProps) {
             {data.categories?.length > 0 && `${data.categories[0].name} •`}
             {minutesToRead(data.content)}
           </p>
-          <ShareSocialMedia url={`${window.location.origin}/notes/${data.slug}`} />
+          <ShareSocialMedia url={`https://iure.dev/notes/${data.slug}`} />
           <div className="content grid grid-cols-1 mt-6 text-base md:text-[1.05rem]">
             <Markdown content={data.content} />
           </div>

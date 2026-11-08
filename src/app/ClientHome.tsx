@@ -45,44 +45,50 @@ export default function ClientHome() {
 
       <div className="mt-12 w-full space-y-14 sm:mt-16 sm:space-y-16 md:mt-20 md:space-y-20">
         {global?.currentFocus && (
-          <section className="border-t border-gray-200 pt-5 dark:border-gray-800">
+          <section>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xl font-semibold tracking-tight">{t("home.now")}</h2>
+              <h2 className="text-xl font-semibold tracking-tight before:mr-2 before:text-blue-500 before:content-['//']">{t("home.now")}</h2>
               {global.currentFocusUpdatedAt && (
                 <span className="text-xs tracking-normal text-gray-400">
                   {t("home.nowUpdated")} {new Intl.DateTimeFormat(locale === "pt-br" ? "pt-BR" : "en", { month: "short", year: "numeric" }).format(new Date(global.currentFocusUpdatedAt))}
                 </span>
               )}
             </div>
-            <p className="mt-3 text-sm leading-6 tracking-normal text-gray-600 dark:text-gray-400">{global.currentFocus}</p>
+            <p className="mt-4 text-sm leading-6 tracking-normal text-gray-600 dark:text-gray-400">{global.currentFocus}</p>
           </section>
         )}
 
         <section aria-labelledby="projects-title">
-          <div className="mb-3 flex items-baseline justify-between gap-6">
-            <h2 id="projects-title" className="text-xl font-semibold tracking-tight">{t("home.projects")}</h2>
+          <div className="mb-5 flex items-baseline justify-between gap-6">
+            <h2 id="projects-title" className="text-xl font-semibold tracking-tight before:mr-2 before:text-blue-500 before:content-['//']">{t("home.projects")}</h2>
             <Link href={localizeHref("/projects")} className="text-xs text-blue-500">{t("home.viewAllProjects")} →</Link>
           </div>
 
           {projectsLoading ? <Loading /> : projects.length === 0 ? (
             <p className="border-t border-gray-200 py-5 text-sm tracking-normal text-gray-500 dark:border-gray-800 dark:text-gray-400">{t("projects.none")}</p>
           ) : (
-            <div className="grid gap-3 border-t border-gray-200 pt-4 dark:border-gray-800 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {projects.slice(0, 5).map((project: Project) => (
-                <article key={project.id} className="flex min-h-36 flex-col rounded-lg border border-gray-200 p-4 transition-colors hover:border-blue-300 dark:border-gray-800 dark:hover:border-blue-800">
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-4">
-                    <h3 className="text-sm font-semibold leading-5 tracking-normal group-hover:text-blue-500">{project.title}</h3>
-                    <span className="shrink-0 text-sm leading-5 text-gray-400 group-hover:text-blue-500">↗</span>
-                  </a>
-                  <p className="mt-2 line-clamp-2 text-xs leading-5 tracking-normal text-gray-500 dark:text-gray-400">{project.description}</p>
-                  <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+                <article key={project.id} className="group relative flex min-h-44 flex-col rounded-lg border border-gray-200 bg-gray-50/50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900/40 dark:hover:border-blue-800 dark:hover:bg-gray-900">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-base font-semibold leading-6 tracking-tight">
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="transition-colors group-hover:text-blue-500 after:absolute after:inset-0 after:content-['']">
+                        {project.title}
+                      </a>
+                    </h3>
+                    <span aria-hidden="true" className="shrink-0 text-sm leading-6 text-gray-400 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-500">↗</span>
+                  </div>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 tracking-normal text-gray-500 dark:text-gray-400">{project.description}</p>
+                  <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                     {project.technologies?.length ? (
-                      <p className="font-mono text-[10px] leading-4 tracking-normal text-gray-400">
-                        {project.technologies.slice(0, 3).join(" · ")}
-                      </p>
+                      <ul className="flex flex-wrap gap-1.5" role="list">
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <li key={tech} className="rounded border border-gray-200 px-1.5 py-0.5 font-mono text-[10px] leading-4 tracking-normal text-gray-500 dark:border-gray-800 dark:text-gray-400">{tech}</li>
+                        ))}
+                      </ul>
                     ) : <span />}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[10px] leading-4 text-blue-500">GitHub ↗</a>
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="relative z-10 shrink-0 text-xs leading-4 text-blue-500 hover:underline">GitHub ↗</a>
                     )}
                   </div>
                 </article>
@@ -92,8 +98,8 @@ export default function ClientHome() {
         </section>
 
         <section aria-labelledby="skills-title">
-          <h2 id="skills-title" className="text-xl font-semibold tracking-tight">{t("home.skills")}</h2>
-          <ul className="mt-3 flex flex-wrap gap-2 border-t border-gray-200 pt-4 dark:border-gray-800" role="list">
+          <h2 id="skills-title" className="text-xl font-semibold tracking-tight before:mr-2 before:text-blue-500 before:content-['//']">{t("home.skills")}</h2>
+          <ul className="mt-5 flex flex-wrap gap-2" role="list">
             {skills.map((skill, index) => (
               <li
                 key={`${skill}-${index}`}
@@ -107,9 +113,9 @@ export default function ClientHome() {
         </section>
 
         <section aria-labelledby="notes-title">
-          <div className="mb-3 flex items-baseline justify-between gap-6">
+          <div className="mb-5 flex items-baseline justify-between gap-6">
             <div>
-              <h2 id="notes-title" className="text-xl font-semibold tracking-tight">{t("home.recentNotes")}</h2>
+              <h2 id="notes-title" className="text-xl font-semibold tracking-tight before:mr-2 before:text-blue-500 before:content-['//']">{t("home.recentNotes")}</h2>
               <p className="mt-1 text-xs tracking-normal text-gray-500 dark:text-gray-400">{t("notes.description")}</p>
             </div>
             <Link href={localizeHref("/notes")} className="text-xs text-blue-500">{t("home.viewAllNotes")} →</Link>
@@ -118,15 +124,15 @@ export default function ClientHome() {
           {postsLoading ? <Loading /> : !posts || posts.length === 0 ? (
             <p className="border-t border-gray-200 py-5 text-sm tracking-normal text-gray-500 dark:border-gray-800 dark:text-gray-400">{t("home.noPostsFound")}</p>
           ) : (
-            <div className="border-t border-gray-200 pt-2 dark:border-gray-800">
+            <div>
               {posts.map((post: Post) => <PostLink key={post.id} post={post} preview={false} compact />)}
             </div>
           )}
         </section>
 
-        <section className="border-t border-gray-200 pb-8 pt-5 dark:border-gray-800">
-          <h2 className="text-xl font-semibold tracking-tight">{t("nav.about")}</h2>
-          <p className="mt-3 text-sm leading-6 tracking-normal text-gray-500 dark:text-gray-400">
+        <section className="pb-8">
+          <h2 className="text-xl font-semibold tracking-tight before:mr-2 before:text-blue-500 before:content-['//']">{t("nav.about")}</h2>
+          <p className="mt-4 text-sm leading-6 tracking-normal text-gray-500 dark:text-gray-400">
             {t("about.workWithMeText")} <Link href={localizeHref("/manual")} className="text-blue-500">{t("about.workWithMeLink")}</Link>{t("about.workWithMeSuffix")} <Link href={localizeHref("/about")} className="text-blue-500">{t("about.moreAboutMe")} →</Link>
           </p>
         </section>

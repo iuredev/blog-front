@@ -10,6 +10,7 @@ export interface Post {
     content: string;
     slug: string;
     locale?: string;
+    localizations?: { locale: string; slug: string | null }[];
     publishedAt: string;
     categories: Category[];
 }
