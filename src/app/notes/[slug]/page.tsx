@@ -4,6 +4,8 @@ import ClientPost from './ClientPost';
 import { getPostByDocumentId, getPostBySlug } from '@/api/queries/posts';
 import { getGlobal, getStrapiMediaUrl } from '@/api/queries/global';
 
+const FALLBACK_SHARE_IMAGE = 'https://iure.dev/android-chrome-512x512.png';
+
 type PostPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ lang?: string | string[] }>;
@@ -49,7 +51,7 @@ export async function generateMetadata({ params, searchParams }: PostPageProps):
   const isPt = strapiLocale === "pt-BR";
   const path = `/notes/${post.slug}${isPt ? "?lang=pt-br" : ""}`;
   const global = post.cover?.url ? null : await getGlobal();
-  const image = getStrapiMediaUrl(post.cover?.url ?? global?.ogImage?.url);
+  const image = getStrapiMediaUrl(post.cover?.url ?? global?.ogImage?.url) ?? FALLBACK_SHARE_IMAGE;
 
   return {
     title: `${post.title} | Iure`,
@@ -65,13 +67,13 @@ export async function generateMetadata({ params, searchParams }: PostPageProps):
       modifiedTime: post.updatedAt || post.publishedAt,
       authors: ['Iure'],
       url: `https://iure.dev${path}`,
-      ...(image && { images: [{ url: image }] }),
+      images: [{ url: image }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      ...(image && { images: [image] }),
+      images: [image],
     },
   };
 }

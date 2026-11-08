@@ -24,7 +24,8 @@ const description = "Iure is a software engineer who designs systems, writes cod
 export async function generateMetadata(): Promise<Metadata> {
   const global = await getGlobal();
 
-  const ogImageUrl = getStrapiMediaUrl(global?.ogImage?.url);
+  const ogImageUrl =
+    getStrapiMediaUrl(global?.ogImage?.url) ?? "https://iure.dev/android-chrome-512x512.png";
 
   return {
     title,
